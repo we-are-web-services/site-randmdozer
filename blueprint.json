@@ -15,6 +15,120 @@
    "password": "password"
   },
   {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "ninja-forms"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "simple-history"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "duplicate-page"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "code-snippets"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "better-search-replace"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "seo-by-rank-math"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "wp-optimize"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "updraftplus"
+   },
+   "options": {
+    "activate": false
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "wps-hide-login"
+   },
+   "options": {
+    "activate": false
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "postmark-approved-wordpress-plugin"
+   },
+   "options": {
+    "activate": false
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "under-construction-page"
+   },
+   "options": {
+    "activate": false
+   }
+  },
+  {
+   "step": "runPHP",
+   "code": "<?php require '/wordpress/wp-load.php'; require_once ABSPATH . 'wp-admin/includes/plugin.php'; require_once ABSPATH . 'wp-admin/includes/file.php'; delete_plugins( array( 'hello.php', 'akismet/akismet.php' ) );"
+  },
+  {
    "step": "mkdir",
    "path": "/wordpress/wp-content/themes/rmd/assets/fonts"
   },
@@ -152,18 +266,6 @@
   },
   {
    "step": "mkdir",
-   "path": "/wordpress/wp-content/plugins/rmd-contact"
-  },
-  {
-   "step": "writeFile",
-   "path": "/wordpress/wp-content/plugins/rmd-contact/rmd-contact.php",
-   "data": {
-    "resource": "url",
-    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/plugins/rmd-contact/rmd-contact.php"
-   }
-  },
-  {
-   "step": "mkdir",
    "path": "/wordpress/rmd-content"
   },
   {
@@ -172,6 +274,14 @@
    "data": {
     "resource": "url",
     "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/content/pages.json"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rmd-content/contact-form.json",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/content/contact-form.json"
    }
   },
   {

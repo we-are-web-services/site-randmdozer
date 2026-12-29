@@ -11,9 +11,24 @@ $dir = defined( 'RMD_CONTENT_DIR' ) ? RMD_CONTENT_DIR : __DIR__;
 
 require_once ABSPATH . 'wp-admin/includes/plugin.php';
 switch_theme( 'rmd' );
-$activated = activate_plugin( 'rmd-contact/rmd-contact.php' );
-if ( is_wp_error( $activated ) ) {
-	exit( 'Plugin: ' . $activated->get_error_message() );
+if ( ! function_exists( 'Ninja_Forms' ) ) {
+	exit( 'Install and activate Ninja Forms first.' );
+}
+
+/* The contact form, from contact-form.json. An existing "Contact Us" form is left as it is. */
+$form_id = 0;
+foreach ( Ninja_Forms()->form()->get_forms() as $form ) {
+	if ( 'Contact Us' === $form->get_setting( 'title' ) ) {
+		$form_id = $form->get_id();
+	} elseif ( 'Contact Me' === $form->get_setting( 'title' ) ) {
+		$form->delete(); // The plugin's sample form.
+	}
+}
+if ( ! $form_id ) {
+	$form_id = Ninja_Forms()->form()->import_form( file_get_contents( "$dir/contact-form.json" ) );
+}
+if ( ! $form_id ) {
+	exit( 'The contact form could not be created.' );
 }
 
 kses_remove_filters(); // Page markup includes video and the map frame.
@@ -26,7 +41,7 @@ foreach ( json_decode( file_get_contents( "$dir/pages.json" ), true ) as $p ) {
 		'post_status'    => 'publish',
 		'post_name'      => $p['slug'],
 		'post_title'     => $p['name'],
-		'post_content'   => file_get_contents( "$dir/pages/{$p['slug']}.html" ),
+		'post_content'   => str_replace( '[ninja_form id=1]', "[ninja_form id=$form_id]", file_get_contents( "$dir/pages/{$p['slug']}.html" ) ),
 		'comment_status' => 'closed',
 		'meta_input'     => array(
 			'rank_math_title'       => $p['seo_title'],

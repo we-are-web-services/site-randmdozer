@@ -15,8 +15,8 @@ p a,li a{font-weight:700;color:var(--y)}
 .wp-site-blocks h1,.wp-site-blocks h2{line-height:1;color:var(--ink)}
 .wp-site-blocks h1{font-size:53.55px}
 .wp-site-blocks h2{font-size:37.85px}
-.wp-element-button,.wp-block-button__link{display:inline-block;text-transform:uppercase;font-weight:700;border-radius:0;font-size:15px;line-height:15px;padding:18px 48px;background:var(--y);color:var(--ink);text-align:center}
-.wp-element-button:hover{background:var(--ink);color:#fff}
+.rmd-contact .nf-field-element input[type=submit],.wp-element-button,.wp-block-button__link{display:inline-block;height:auto;border:0;cursor:pointer;font-family:inherit;text-transform:uppercase;font-weight:700;border-radius:0;font-size:15px;line-height:15px;padding:18px 48px;background:var(--y);color:var(--ink);text-align:center}
+.rmd-contact .nf-field-element input[type=submit]:hover,.wp-element-button:hover{background:var(--ink);color:#fff}
 p+p{margin-block-start:15px}
 .rmd-arrows li::before,.rmd-service::after{-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
 
@@ -197,7 +197,16 @@ ul.rmd-dots{padding-left:24px}
 .rmd-info .rmd-hours{font-size:15px;line-height:27px;text-transform:uppercase}
 .rmd-info .rmd-hours strong{display:block;font-size:16.9px}
 .rmd-info img{object-position:bottom center}
-.rmd-form input,.rmd-form textarea{padding:.65rem 1rem!important}
+/* Ninja Forms, styled like the old form */
+.rmd-contact .nf-form-fields-required,.rmd-contact .nf-form-hp{display:none}
+.rmd-contact nf-fields-wrap{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.rmd-contact nf-field{grid-column:1/-1}
+.rmd-contact nf-field:has(.rmd-half){grid-column:auto}
+.rmd-contact .nf-field-container{margin:0}
+.rmd-contact .nf-field-element{width:100%}
+.rmd-contact .nf-field-element input:not([type=submit]),.rmd-contact .nf-field-element textarea{width:100%;height:auto;box-sizing:border-box;border:0;border-radius:0;background:#e8e8e8;padding:.65rem 1rem;font:inherit;color:inherit}
+.rmd-contact .nf-field-element textarea{height:9.5rem}
+.rmd-contact .nf-error-wrap{font-size:13px}
 .rmd-map iframe{width:100%;height:480px;border:0;display:block}
 .rmd-thanks{padding:158px 20px}
 .rmd-thanks .rmd-bold{font-size:16.9px}
@@ -237,7 +246,7 @@ ul.rmd-dots{padding-left:24px}
  .rmd-hero.rmd-hero-home{padding:85px 20px}
  .rmd-hero-left .wp-block-cover__inner-container>*{margin-inline:auto!important;text-align:center}
  .rmd-hero-left .wp-block-buttons{justify-content:center}
- .rmd-hero .wp-block-button,.rmd-section .wp-block-button,.rmd-contact .wp-block-button,.rmd-form .wp-element-button{width:100%}
+ .rmd-hero .wp-block-button,.rmd-section .wp-block-button,.rmd-contact .wp-block-button,.rmd-contact .nf-field-element input[type=submit]{width:100%}
  .rmd-hero .wp-block-button__link,.rmd-section .wp-block-button__link{display:block}
  .rmd-section{padding:35px 20px;text-align:center}
  .rmd-thanks{padding:80px 20px}
@@ -246,6 +255,7 @@ ul.rmd-dots{padding-left:24px}
  .rmd-card h3,.rmd-service h3{font-size:21px}
  .rmd-ic{min-height:0}
  .rmd-cols.wp-block-columns,.rmd-contact.wp-block-columns{gap:20px}
+ .rmd-contact nf-field:has(.rmd-half){grid-column:1/-1}
  .rmd-split .rmd-dark{flex:0 0 100%!important}
  .rmd-cols.rmd-m-media>.wp-block-column:has(>figure){order:-1}
  ul.rmd-arrows li{padding-left:0}

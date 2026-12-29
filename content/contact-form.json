@@ -1,0 +1,95 @@
+{
+ "settings": {
+  "title": "Contact Us",
+  "default_label_pos": "hidden",
+  "show_title": 0,
+  "clear_complete": 1,
+  "hide_complete": 1
+ },
+ "fields": [
+  {
+   "type": "firstname",
+   "key": "first_name",
+   "label": "First Name",
+   "order": 1,
+   "required": 1,
+   "container_class": "rmd-half",
+   "label_pos": "hidden",
+   "placeholder": "First Name"
+  },
+  {
+   "type": "lastname",
+   "key": "last_name",
+   "label": "Last Name",
+   "order": 2,
+   "required": 1,
+   "container_class": "rmd-half",
+   "label_pos": "hidden",
+   "placeholder": "Last Name"
+  },
+  {
+   "type": "email",
+   "key": "email",
+   "label": "Email",
+   "order": 3,
+   "required": 1,
+   "container_class": "rmd-half",
+   "label_pos": "hidden",
+   "placeholder": "Email"
+  },
+  {
+   "type": "phone",
+   "key": "phone",
+   "label": "Phone",
+   "order": 4,
+   "required": 1,
+   "container_class": "rmd-half",
+   "label_pos": "hidden",
+   "placeholder": "Phone"
+  },
+  {
+   "type": "textarea",
+   "key": "message",
+   "label": "Message",
+   "order": 5,
+   "required": 0,
+   "container_class": "rmd-full",
+   "label_pos": "hidden",
+   "placeholder": "Message"
+  },
+  {
+   "type": "submit",
+   "key": "submit",
+   "label": "Submit",
+   "order": 6,
+   "required": 0,
+   "container_class": "rmd-full",
+   "processing_label": "Sending"
+  }
+ ],
+ "actions": [
+  {
+   "type": "save",
+   "label": "Store Submission",
+   "active": 1
+  },
+  {
+   "type": "email",
+   "label": "Email Notification",
+   "active": 1,
+   "to": "{wp:admin_email}",
+   "reply_to": "{field:email}",
+   "email_subject": "Website message from {field:first_name} {field:last_name}",
+   "email_message": "{all_fields_table}",
+   "email_format": "html",
+   "cc": "",
+   "bcc": ""
+  },
+  {
+   "type": "redirect",
+   "label": "Thank You Page",
+   "active": 1,
+   "redirect_url": "/thank-you/"
+  }
+ ]
+}

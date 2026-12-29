@@ -30,7 +30,8 @@ It is not a backup: no database, plugin settings, Yoast settings export, or form
 ## How the build is laid out (2026-12-29)
 
 - `theme/rmd/`: block theme (header, footer, styles). No page builder.
-- `plugins/rmd-contact/`: the contact form. Saves each message under **Leads**, emails it, shows Thank You. Set the recipient under Settings, General.
+- Contact form: **Ninja Forms** (David, 2026-12-29), built by `content/setup.php` from `content/contact-form.json`. It stores each submission, emails the site's admin address (change it in the form's Email action) and shows Thank You. It replaced our own form plugin.
+- Plugins: the preview installs Ninja Forms and the standard list (`waws-hub/docs/standard-plugins.md`). Installed but off there: UpdraftPlus, WPS Hide Login, Postmark, Under Construction. In The Loop Companion is added at launch.
 - `content/pages/*.html`: the ten pages as editor blocks, made by `content/build-pages.py` from `content/page-text.py`. Rerunning it overwrites hand edits.
 - `content/setup.php`: creates the pages and settings (Playground and server).
 - Media stays at the same `/wp-content/uploads/...` addresses; at launch copy `content/original/media/` into `uploads/`, then `wp media import --skip-copy` so it shows in the Media Library.
@@ -55,8 +56,8 @@ Theme and pages redone to measurements taken from the live site at 1440 and 390 
 
 From the old dashboard (read 2026-12-29):
 - Done in the theme: business details for search engines on Home and Contact (with 212-7252; the old ones listed 208-7428) and the `/pads/` redirect.
-- Form: the old one has the same five fields and four required, plus reCAPTCHA v2 and a United States only filter. 7 entries to export before the old site goes.
-- At launch: set who receives messages (Settings, General; the old form sends to one Yahoo address) and set up mail delivery.
+- Form: the old one has the same five fields and four required, plus reCAPTCHA v2 (add keys in Ninja Forms) and a United States only filter. 7 entries to export before the old site goes.
+- At launch: set who receives messages (the form's Email action; the old form sends to one Yahoo address) and set up Postmark.
 - Not carried over: the lead tracking script (account 153663, looks like WhatConverts) and the Ads tag, until decided.
 
 - **To do (David, 2026-12-29):** set up reCAPTCHA keys for the new site (the form has none now).

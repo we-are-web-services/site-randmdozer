@@ -226,7 +226,7 @@ MAP = block('html', '<div class="rmd-map"><iframe title="Map to R and M Dozer Se
 pages['contact'] = (
   HERO(S + '493951881_1169318761659901_5641962488969415188_n-1.jpg', 'Contact R&amp;M for Bulldozer Service in ' + Y('Goliad TX'), dim=50)
   + SECTION(COLS(
-      (H(3, 'Contact Us') + block('shortcode', '[rmd_contact_form]'), None),
+      (H(3, 'Contact Us') + block('shortcode', '[ninja_form id=1]'), None),
       (H(2, 'Looking for Bulldozer Services in Goliad, TX &amp; the surrounding areas?')
        + P('<strong>Rely on R&amp;M Dozer Service to help with your land clearing project</strong>', klass='rmd-lead')
        + P('Thank you for visiting the website of R&amp;M Dozer Service, LLC. We provide professional bulldozer services near Goliad, TX. Whether you want to install a pond, remove an old fence or clear out overgrown brush, we’ve got the heavy-duty equipment needed to get the job done.')
