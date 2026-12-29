@@ -48,6 +48,23 @@ p+p{margin-block-start:15px}
 .rmd-header .wp-block-navigation__responsive-container-open svg{display:none}
 .rmd-header .wp-block-navigation__responsive-container-open::after{content:"";position:absolute;inset:11px;background:var(--y);-webkit-mask:var(--i-menu) center/contain no-repeat;mask:var(--i-menu) center/contain no-repeat}
 
+.rmd-header .rmd-menu-extra{display:none}
+.rmd-header .is-menu-open .rmd-menu-extra{display:block}
+.rmd-header .is-menu-open{padding:20px 40px!important}
+.rmd-header .is-menu-open .wp-block-navigation__responsive-container-close{width:64px;height:62px;box-sizing:border-box;border:2px solid var(--y);border-radius:50%;background:var(--ink);color:var(--y);display:grid;place-items:center;right:0;top:0}
+.rmd-header .is-menu-open .wp-block-navigation__responsive-container-content{align-items:center!important;padding-top:60px}
+.rmd-header .is-menu-open .rmd-logo img{width:310px;max-width:100%}
+.rmd-header .is-menu-open a.rmd-menu-phone{align-self:stretch;margin:22px 0 40px;padding:18px;background:var(--y);color:var(--ink);text-align:center;font-size:20px;border-radius:0 0 5px 5px}
+.rmd-header .is-menu-open ul.wp-block-navigation__container,.rmd-header .is-menu-open li.wp-block-navigation-item{align-items:center!important;gap:0}
+.rmd-header .is-menu-open .wp-block-navigation-item__content{font-size:21px;line-height:40px;padding:0!important}
+.rmd-header .is-menu-open ul.wp-block-navigation__container{gap:0!important;row-gap:0!important}
+.rmd-header .is-menu-open li.wp-block-navigation-submenu{flex-direction:row!important;flex-wrap:wrap!important;justify-content:center!important}
+.rmd-header .is-menu-open .rmd-fold{border:0;background:none;padding:0 0 0 10px;font-size:22px;color:#333;cursor:pointer}
+.rmd-header .is-menu-open .wp-block-navigation__submenu-container{display:none!important;flex-basis:100%;padding:0!important}
+.rmd-header .is-menu-open .is-unfolded>.wp-block-navigation__submenu-container{display:flex!important;align-items:center!important}
+.rmd-header .is-menu-open a.rmd-fb{display:grid;width:48px;height:48px;margin-top:40px}
+.rmd-header .is-menu-open a.rmd-fb::after{width:24px;height:24px}
+
 /* hero */
 .rmd-hero.wp-block-cover{min-height:0;padding:110px 20px;color:#f9f9f9}
 .rmd-hero .wp-block-cover__inner-container{max-width:1180px;margin:0 auto;color:#f9f9f9}

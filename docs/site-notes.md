@@ -40,7 +40,7 @@ It is not a backup: no database, plugin settings, Yoast settings export, or form
 Theme and pages redone to measurements taken from the live site at 1440 and 390 pixels wide, then compared side by side over several passes. Tablet widths were not compared.
 - Sections the old page code holds but does not show (extra blocks on Land Grading, Brush Clearing, Fence Line Clearing) were removed.
 - Gallery shows the 107 photos the old page shows (`content/original/gallery-shown.json`). The other saved photos and the videos are not shown there, as on the old site.
-- Still different on purpose: reviewer photos are letter circles (no copies of people's pictures), no reCAPTCHA box on Contact, no "protected" badge or tracking numbers, the phone menu is WordPress's own.
+- Still different on purpose: reviewer photos are letter circles (no copies of people's pictures), no reCAPTCHA box on Contact, no "protected" badge or tracking numbers.
 - The old Pond page overlaps its numbered boxes on phones; the new one does not copy that.
 
 ## Changed from the old site

@@ -37,3 +37,29 @@ document.querySelectorAll('.rmd-reviews').forEach(function (row) {
 		q.after(more);
 	});
 });
+/* Phone menu: logo, phone box and Facebook as on the old site, and Services folded until tapped. */
+(function () {
+	var box = document.querySelector('.rmd-header .wp-block-navigation__responsive-container-content');
+	if (!box) return;
+	var logo = document.querySelector('.rmd-header .rmd-logo').cloneNode(true);
+	var call = document.createElement('a');
+	call.className = 'rmd-menu-phone';
+	call.href = 'tel:361-212-7252';
+	call.textContent = '(361) 212-7252';
+	var fb = document.querySelector('.rmd-fb').cloneNode(true);
+	logo.classList.add('rmd-menu-extra');
+	call.classList.add('rmd-menu-extra');
+	fb.classList.add('rmd-menu-extra');
+	box.prepend(logo, call);
+	box.append(fb);
+	var sub = box.querySelector('.wp-block-navigation-submenu');
+	if (!sub) return;
+	var toggle = document.createElement('button');
+	toggle.type = 'button';
+	toggle.className = 'rmd-fold rmd-menu-extra';
+	toggle.textContent = '\u25be';
+	toggle.setAttribute('aria-label', 'Show services');
+	toggle.setAttribute('aria-expanded', 'false');
+	toggle.onclick = function () { toggle.setAttribute('aria-expanded', sub.classList.toggle('is-unfolded')); };
+	sub.querySelector('a').after(toggle);
+})();
