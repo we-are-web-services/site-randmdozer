@@ -112,3 +112,11 @@ add_action( 'wp_head', function () {
 add_filter( 'render_block', function ( $html ) {
 	return str_contains( $html, 'rmd-legal' ) ? preg_replace( '/© \d{4}/u', '© ' . wp_date( 'Y' ), $html ) : $html;
 } );
+
+/* The picture shown when the home page is shared, as on the old site. Rank Math finds its own for the other pages. */
+add_action( 'wp_head', function () {
+	if ( is_front_page() ) {
+		$base = defined( 'RMD_MEDIA_BASE' ) ? RMD_MEDIA_BASE : home_url( '/wp-content/uploads/' );
+		echo '<meta property="og:image" content="' . esc_url( $base . '2025/09/IMG_5756.jpg' ) . '">' . "\n";
+	}
+} );
