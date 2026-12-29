@@ -60,3 +60,42 @@ add_action( 'wp_head', function () {
 	echo '<script async src="https://www.googletagmanager.com/gtag/js?id=G-HK8ZTM46H1"></script>' . "\n";
 	echo "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HK8ZTM46H1');</script>\n";
 } );
+
+/* Business details for search engines, as the old site had on Home and Contact. The number is Colton's only one (2026-12-29). */
+add_action( 'wp_head', function () {
+	if ( ! is_front_page() && ! is_page( 'contact' ) ) {
+		return;
+	}
+	$services = array(
+		'land-clearing'       => 'Land Clearing',
+		'brush-clearing'      => 'Brush Clearing',
+		'pond-lakes'          => 'Pond & Lake Construction',
+		'land-grading'        => 'Land Grading',
+		'fence-line-clearing' => 'Fence Line Clearing',
+	);
+	$offers = array();
+	foreach ( $services as $slug => $name ) {
+		$offers[] = array( '@type' => 'Offer', 'itemOffered' => array( '@type' => 'Service', 'name' => $name, 'url' => home_url( "/$slug/" ) ) );
+	}
+	$data = array(
+		'@context'        => 'https://schema.org',
+		'@type'           => 'LocalBusiness',
+		'name'            => 'R&M Dozer Service, LLC',
+		'url'             => home_url( '/' ),
+		'telephone'       => '(361) 212-7252',
+		'address'         => array( '@type' => 'PostalAddress', 'addressLocality' => 'Goliad', 'addressRegion' => 'TX', 'addressCountry' => 'US' ),
+		'areaServed'      => 'Goliad, TX',
+		'openingHours'    => 'Mo-Su 00:00-23:59',
+		'sameAs'          => array( 'https://facebook.com/randmdozerservice/', 'https://share.google/DociNfDylxoyASXMl' ),
+		'hasOfferCatalog' => array( '@type' => 'OfferCatalog', 'name' => 'Our Services', 'itemListElement' => $offers ),
+	);
+	echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
+} );
+
+/* The old site's one redirect. */
+add_action( 'template_redirect', function () {
+	if ( '/pads' === untrailingslashit( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ) ) ) {
+		wp_safe_redirect( home_url( '/land-grading/' ), 301 );
+		exit;
+	}
+} );

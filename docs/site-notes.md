@@ -53,6 +53,12 @@ Theme and pages redone to measurements taken from the live site at 1440 and 390 
 
 ## Before launch
 
+From the old dashboard (read 2026-12-29):
+- Done in the theme: business details for search engines on Home and Contact (with 212-7252; the old ones listed 208-7428) and the `/pads/` redirect.
+- Form: the old one has the same five fields and four required, plus reCAPTCHA v2 and a United States only filter. 7 entries to export before the old site goes.
+- At launch: set who receives messages (Settings, General; the old form sends to one Yahoo address) and set up mail delivery.
+- Not carried over: the lead tracking script (account 153663, looks like WhatConverts) and the Ads tag, until decided.
+
 - **To do (David, 2026-12-29):** set up reCAPTCHA keys for the new site (the form has none now).
 - **To decide (David, 2026-12-29):** possibly set up our own call tracking provider, to replace Blue Goat's WhatConverts.
 - Paused until Blue Goat sends more (domain transfer, WordPress access, exports).
