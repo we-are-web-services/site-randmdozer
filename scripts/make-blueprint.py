@@ -13,7 +13,7 @@ def copy(src, dest):
     steps.append({'step': 'writeFile', 'path': dest, 'data': {'resource': 'url', 'url': RAW + src}})
 
 # Ninja Forms and the standard plugins (waws-hub/docs/standard-plugins.md). The inactive ones only matter on the real server.
-for slug, on in [('ninja-forms', True), ('simple-history', True), ('duplicate-page', True), ('code-snippets', True),
+for slug, on in [('ninja-forms', True), ('wp-reviews-plugin-for-google', True), ('simple-history', True), ('duplicate-page', True), ('code-snippets', True),
                  ('better-search-replace', True), ('seo-by-rank-math', True), ('wp-optimize', True), ('updraftplus', False),
                  ('wps-hide-login', False), ('postmark-approved-wordpress-plugin', False), ('under-construction-page', False)]:
     steps.append({'step': 'installPlugin', 'pluginData': {'resource': 'wordpress.org/plugins', 'slug': slug},

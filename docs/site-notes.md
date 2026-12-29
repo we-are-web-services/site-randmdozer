@@ -54,7 +54,7 @@ Theme and pages redone to measurements taken from the live site at 1440 and 390 
 
 ## Before launch
 
-Checked against every Elementor feature on the old pages (2026-12-29): added the header that stays on screen, the tab icon, the share picture and the self-updating copyright year; fixed missing search titles and descriptions once Rank Math was installed. Not matched: the Google reviews are typed in (the old site used Trustindex's "Widgets for Google Reviews"), and the fade-in of the phone menu panel is simpler.
+Checked against every Elementor feature on the old pages (2026-12-29): added the header that stays on screen, the tab icon, the share picture and the self-updating copyright year; fixed missing search titles and descriptions once Rank Math was installed. Trustindex's "Widgets for Google Reviews" is installed: connect Colton's Google listing and set up the widget under Trustindex.io in the dashboard, and it replaces the typed reviews by itself (not tried with a connected listing). Not matched: the fade-in of the phone menu panel is simpler.
 
 From the old dashboard (read 2026-12-29):
 - Done in the theme: business details for search engines on Home and Contact (with 212-7252; the old ones listed 208-7428) and the `/pads/` redirect.

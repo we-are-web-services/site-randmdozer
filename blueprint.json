@@ -28,6 +28,16 @@
    "step": "installPlugin",
    "pluginData": {
     "resource": "wordpress.org/plugins",
+    "slug": "wp-reviews-plugin-for-google"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
     "slug": "simple-history"
    },
    "options": {

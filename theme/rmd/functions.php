@@ -120,3 +120,17 @@ add_action( 'wp_head', function () {
 		echo '<meta property="og:image" content="' . esc_url( $base . '2025/09/IMG_5756.jpg' ) . '">' . "\n";
 	}
 } );
+
+/*
+ * Google reviews come from Trustindex ("Widgets for Google Reviews") once the business is connected and its widget is
+ * set up in the dashboard. Until then the reviews typed into the page are shown.
+ */
+add_filter( 'render_block', function ( $html, $block ) {
+	global $trustindex_pm_google;
+	$classes = explode( ' ', $block['attrs']['className'] ?? '' );
+	if ( ! in_array( 'rmd-reviews', $classes, true ) || ! is_object( $trustindex_pm_google )
+		|| ! $trustindex_pm_google->is_noreg_linked() || ! $trustindex_pm_google->getWidgetOption( 'widget-setted-up' ) ) {
+		return $html;
+	}
+	return '<div class="rmd-trustindex">' . do_shortcode( '[trustindex no-registration=google]' ) . '</div>';
+}, 20, 2 );
