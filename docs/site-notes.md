@@ -15,9 +15,16 @@
 ## The saved copy of the live site (2026-12-29, public pages and REST API only)
 
 `content/original/`: `pages.json`, `media.json`, `html/` (10 pages), `media/` (368 files), `screenshots/` (desktop and phone).
+The screenshots show a swapped-in tracking number; the page code holds the real one.
 It is not a backup: no database, plugin settings, Yoast settings export, or form settings.
 
 ## Decisions and why
+
+## Phone numbers and call tracking (found 2026-12-29)
+
+- The live site runs **WhatConverts** call tracking (script `//s.ksrndkehqnwntyxlhgto.com/153663.js`, `$wc_leads`), presumably Blue Goat's. It replaces the number on screen (seen: 214-3235, 214-3189).
+- The page code holds **(361) 212-7252**. The rebuild uses that number and does **not** copy the WhatConverts script.
+- Ask the client: confirm 212-7252; and the second number, written 208-7428 on Home and Contact but linked as 208-7418 on service pages.
 
 ## Plugins added beyond the standard list, and why
 
