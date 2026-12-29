@@ -53,6 +53,10 @@ Theme and pages redone to measurements taken from the live site at 1440 and 390 
 
 ## Before launch
 
+- **To do (David, 2026-12-29):** set up reCAPTCHA keys for the new site (the form has none now).
+- **To decide (David, 2026-12-29):** possibly set up our own call tracking provider, to replace Blue Goat's WhatConverts.
+- Paused until Blue Goat sends more (domain transfer, WordPress access, exports).
+
 - Analytics `G-HK8ZTM46H1` and Ads tag `AW-17123287754` are **not** on the new site; add them once ownership is known.
 - Install the standard plugins (`waws-hub/docs/standard-plugins.md`), including Rank Math (the pages already carry its title and description fields) and Postmark for form email.
 - Test form email delivery on the server.
