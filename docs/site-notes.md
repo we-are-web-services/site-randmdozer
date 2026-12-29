@@ -2,7 +2,8 @@
 
 - Client / domain: R&M Dozer Service, LLC (Colton Rains, Goliad TX) / randmdozer.com
 - Started from template commit: waws-wp-site-template `8e71125` (copied 2026-12-29; the repo was created empty)
-- Prototype link and its repo visibility right now: none yet; private
+- Prototype link (works only while the repo is public): https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/blueprint.json
+  Repo is private now. After the pull request merges, run `python3 scripts/make-blueprint.py main`.
 - Records about the client, proposal and prices: `waws-hub/docs/rm-dozer-service.md` (not repeated here)
 
 ## What is being built (proposal of 2026-12-24)
@@ -26,9 +27,33 @@ It is not a backup: no database, plugin settings, Yoast settings export, or form
 - The page code holds **(361) 212-7252**. The rebuild uses that number and does **not** copy the WhatConverts script.
 - Ask the client: confirm 212-7252; and the second number, written 208-7428 on Home and Contact but linked as 208-7418 on service pages.
 
+## How the build is laid out (2026-12-29)
+
+- `theme/rmd/`: block theme (header, footer, styles). No page builder.
+- `plugins/rmd-contact/`: the contact form. Saves each message under **Leads**, emails it, shows Thank You. Set the recipient under Settings, General.
+- `content/pages/*.html`: the ten pages as editor blocks. These are now the source; `content/build-pages.py` made them once and would overwrite hand edits.
+- `content/setup.php`: creates the pages and settings (Playground and server).
+- Media stays at the same `/wp-content/uploads/...` addresses; at launch copy `content/original/media/` into `uploads/`, then `wp media import --skip-copy` so it shows in the Media Library.
+
+## Changed from the old site
+
+- Phone is 212-7252 everywhere, including the "Call For Free Estimate" buttons that linked to 208-7418.
+- Reviews: the nine reviews are typed into Home and Services (the Trustindex widget is Blue Goat's). They no longer update themselves.
+- Form: our own plugin instead of WPForms; a hidden trap field and a timing check instead of reCAPTCHA.
+- "Land Clearing" card on Home and Services still links to Land Grading, as on the old site. Ask the client.
+- The first gallery photo is a small, blurry logo (on the old site too). Ask before removing.
+
+## Before launch
+
+- Analytics `G-HK8ZTM46H1` and Ads tag `AW-17123287754` are **not** on the new site; add them once ownership is known.
+- Install the standard plugins (`waws-hub/docs/standard-plugins.md`), including Rank Math (the pages already carry its title and description fields) and Postmark for form email.
+- Test form email delivery on the server.
+- Videos `Video.mov` and `Video_1.mov`: check they play on an iPhone and in Firefox; convert to mp4 if not.
+
 ## Plugins added beyond the standard list, and why
 
 ## Not seen or not done
 
 - No dashboard login for the current site yet.
-- Theme and prototype not started.
+- Tested on a local WordPress 7.2 (SQLite), desktop and phone: all pages load, blocks open in the editor without errors, menu, gallery lightbox and form work.
+- **Not tested:** the Playground link itself, real email delivery, videos playing, the map (blocked here), the server's PHP and database.

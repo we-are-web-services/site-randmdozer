@@ -1,0 +1,89 @@
+/*
+Theme Name: R&M Dozer
+Description: Simple block theme for R&M Dozer Service. No page builder.
+Version: 0.1.0
+Requires at least: 6.6
+Requires PHP: 8.0
+Author: We Are Web Services
+*/
+:root{--y:var(--wp--preset--color--yellow);--ink:var(--wp--preset--color--ink)}
+body{overflow-x:clip}
+a{text-underline-offset:3px}
+p a,li a{font-weight:700;text-decoration:none}
+.wp-site-blocks>*,.wp-block-post-content>*{margin-block:0}
+.wp-element-button{text-transform:uppercase;font-weight:700;border-radius:0}
+.wp-element-button:hover{background:var(--ink);color:#fff}
+
+/* header */
+.rmd-top{font-size:.875rem}
+.rmd-top a{color:#fff;font-weight:400}
+.rmd-top p{margin:0;color:#fff}
+.rmd-top p.rmd-phone{background:var(--y);color:var(--ink);padding:.9rem 2rem;font-size:1.25rem;font-weight:700}
+.rmd-top .rmd-phone a{color:var(--ink);font-weight:700}
+.rmd-logo{margin:0}
+.rmd-logo img{width:240px;max-width:60vw;height:auto;display:block}
+.rmd-header .wp-block-navigation{font-weight:700}
+.rmd-header .wp-block-navigation a:hover,.rmd-header .current-menu-item>a{color:#d4a100}
+.rmd-header .wp-block-navigation__responsive-container-open{background:var(--ink);color:var(--y);padding:.4rem}
+
+/* sections */
+.rmd-hero.wp-block-cover{min-height:320px;padding:4rem 1.5rem;color:#fff}
+.rmd-hero h1 mark{background:none;color:var(--y)}
+.rmd-hero.rmd-hero-home{min-height:560px}
+.rmd-section{padding:5rem 1.5rem}
+.rmd-alt{background:#f8f8f8}
+.rmd-section h2.wp-block-heading{margin-top:0}
+.rmd-section figure.wp-block-image img{width:100%;height:auto}
+.rmd-section .wp-block-video video{width:100%;max-height:640px;background:#000}
+.rmd-kicker{color:#b58900;font-weight:500}
+ul.rmd-arrows{list-style:none;padding-left:0}
+ul.rmd-arrows li{position:relative;padding-left:1.9rem;margin:.4rem 0}
+ul.rmd-arrows li::before{content:"\2794";position:absolute;left:0;top:.1em;width:1.3rem;height:1.3rem;border-radius:50%;background:var(--y);font-size:.75rem;display:grid;place-items:center}
+
+/* cards */
+.rmd-cards.wp-block-group{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem}
+.rmd-cards>*{flex:0 0 calc(33.333% - 1rem);box-sizing:border-box;margin:0}
+.rmd-cards:has(>:nth-child(4):last-child)>*{flex-basis:calc(25% - 1.125rem)}
+@media(max-width:900px){.rmd-cards>*,.rmd-cards:has(>:nth-child(4):last-child)>*{flex-basis:calc(50% - .75rem)}}
+@media(max-width:560px){.rmd-cards>*,.rmd-cards:has(>:nth-child(4):last-child)>*{flex-basis:100%}}
+.rmd-card{border:1px solid var(--y);background:#fff;padding:1.5rem;text-align:center}
+.rmd-card h3{font-size:1.25rem;margin:.5rem 0}
+.rmd-card ul{text-align:left;columns:2}
+.rmd-service{background:#f8f8f8;border-left:3px solid var(--ink);padding:1.25rem}
+.rmd-service figure{margin:0}
+.rmd-service img{aspect-ratio:1;object-fit:cover;width:100%;height:auto}
+.rmd-service h3{font-size:1.25rem;margin:1rem 0 0}
+.rmd-service h3 a{text-decoration:none;color:#b58900}
+
+/* split dark/photo band */
+.rmd-split.wp-block-columns{gap:0;margin:0;align-items:stretch}
+.rmd-split .wp-block-column{margin:0}
+.rmd-split .rmd-dark{background:var(--ink);color:#fff;padding:4rem clamp(1.5rem,7vw,7rem);display:flex;flex-direction:column;justify-content:center}
+.rmd-split figure{margin:0;height:100%}
+.rmd-split img{width:100%;height:100%;min-height:300px;max-height:560px;object-fit:cover}
+.rmd-split .rmd-dark a{color:var(--y)}
+
+/* reviews */
+.rmd-review{background:#fff;border:1px solid #e5e5e5;padding:1.25rem;font-size:.95rem}
+.rmd-review p{margin:0 0 .5rem}
+.rmd-stars{color:#f5a800;letter-spacing:2px}
+
+/* gallery */
+.rmd-gallery.wp-block-gallery figure.wp-block-image img{aspect-ratio:1;object-fit:cover;height:100%}
+.rmd-videos video{width:100%;aspect-ratio:9/16;max-height:520px;background:#000}
+
+.rmd-map iframe{width:100%;height:480px;border:0;display:block}
+
+/* footer */
+.rmd-footer{background:var(--ink);color:#fff;padding:2rem 1.5rem}
+.rmd-footer a{color:#fff}
+.rmd-footer .rmd-phone{background:var(--y);color:var(--ink);padding:1rem 2rem;font-size:1.25rem;font-weight:700}
+.rmd-footer .rmd-phone a{color:var(--ink)}
+.rmd-legal{background:var(--y);color:var(--ink);padding:1rem 1.5rem;font-size:.8rem}
+.rmd-legal p{margin:0}
+
+@media(max-width:781px){
+ .rmd-section{padding:3rem 1.25rem}
+ .rmd-top .rmd-hide-s{display:none}
+ .rmd-top p.rmd-phone{padding:.4rem 1rem;font-size:1rem}
+}
