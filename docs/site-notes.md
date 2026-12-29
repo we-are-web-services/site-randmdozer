@@ -54,6 +54,8 @@ Theme and pages redone to measurements taken from the live site at 1440 and 390 
 
 ## Before launch
 
+Checked against every Elementor feature on the old pages (2026-12-29): added the header that stays on screen, the tab icon, the share picture and the self-updating copyright year; fixed missing search titles and descriptions once Rank Math was installed. Not matched: the Google reviews are typed in (the old site used Trustindex's "Widgets for Google Reviews"), and the fade-in of the phone menu panel is simpler.
+
 From the old dashboard (read 2026-12-29):
 - Done in the theme: business details for search engines on Home and Contact (with 212-7252; the old ones listed 208-7428) and the `/pads/` redirect.
 - Form: the old one has the same five fields and four required, plus reCAPTCHA v2 (add keys in Ninja Forms) and a United States only filter. 7 entries to export before the old site goes.

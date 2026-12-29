@@ -63,3 +63,19 @@ document.querySelectorAll('.rmd-reviews').forEach(function (row) {
 	toggle.onclick = function () { toggle.setAttribute('aria-expanded', sub.classList.toggle('is-unfolded')); };
 	sub.querySelector('a').after(toggle);
 })();
+
+/* The header stays at the top once you scroll to it, a little shorter, as on the old site. */
+(function () {
+	var header = document.querySelector('.rmd-header');
+	if (!header) return;
+	var holder = document.createElement('div');
+	header.parentNode.insertBefore(holder, header);
+	function stick() {
+		var stuck = holder.getBoundingClientRect().top < 0;
+		if (stuck && !header.classList.contains('is-stuck')) holder.style.height = header.offsetHeight + 'px';
+		if (!stuck) holder.style.height = '';
+		header.classList.toggle('is-stuck', stuck);
+	}
+	window.addEventListener('scroll', stick, { passive: true });
+	stick();
+})();

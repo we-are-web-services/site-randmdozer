@@ -28,15 +28,15 @@ add_filter( 'render_block', function ( $html ) {
 	return $html;
 } );
 
-/* Page titles and descriptions. Rank Math takes over once it is installed. */
+/* Page titles and descriptions. Rank Math takes over once it is set up and running. */
 add_filter( 'pre_get_document_title', function ( $title ) {
-	if ( defined( 'RANK_MATH_VERSION' ) || ! is_singular() ) {
+	if ( class_exists( 'RankMath\\Frontend\\Frontend', false ) || ! is_singular() ) {
 		return $title;
 	}
 	return get_post_meta( get_queried_object_id(), 'rank_math_title', true ) ?: $title;
 } );
 add_action( 'wp_head', function () {
-	if ( defined( 'RANK_MATH_VERSION' ) || ! is_singular() ) {
+	if ( class_exists( 'RankMath\\Frontend\\Frontend', false ) || ! is_singular() ) {
 		return;
 	}
 	$desc = get_post_meta( get_queried_object_id(), 'rank_math_description', true );
@@ -98,4 +98,17 @@ add_action( 'template_redirect', function () {
 		wp_safe_redirect( home_url( '/land-grading/' ), 301 );
 		exit;
 	}
+} );
+
+/* Browser tab icon, until a Site Icon is chosen in the dashboard. */
+add_action( 'wp_head', function () {
+	if ( ! has_site_icon() ) {
+		$base = defined( 'RMD_MEDIA_BASE' ) ? RMD_MEDIA_BASE : home_url( '/wp-content/uploads/' );
+		echo '<link rel="icon" href="' . esc_url( $base . '2025/09/favicon.webp' ) . '">' . "\n";
+	}
+} );
+
+/* The footer's copyright year follows the calendar, as on the old site. */
+add_filter( 'render_block', function ( $html ) {
+	return str_contains( $html, 'rmd-legal' ) ? preg_replace( '/© \d{4}/u', '© ' . wp_date( 'Y' ), $html ) : $html;
 } );

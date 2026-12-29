@@ -1,7 +1,7 @@
 /*
 Theme Name: R&M Dozer
 Description: Simple block theme for R&M Dozer Service. No page builder.
-Version: 0.2.0
+Version: 0.3.0
 Requires at least: 6.6
 Requires PHP: 8.0
 Author: We Are Web Services
@@ -294,3 +294,10 @@ ul.rmd-dots{padding-left:24px}
  .rmd-legal p{height:60px;line-height:40px}
 }
 .rmd-carousel,.rmd-reviews{min-width:0;width:100%;max-width:1180px}
+
+/* header while scrolling */
+.rmd-header.is-stuck{position:fixed;top:0;left:0;right:0;margin:0;z-index:100;box-shadow:0 0 60px rgba(0,0,0,.18)}
+.rmd-header.is-stuck .rmd-head{height:85px}
+.admin-bar .rmd-header.is-stuck{top:32px}
+@media(max-width:782px){.admin-bar .rmd-header.is-stuck{top:46px}}
+@media(max-width:600px){.admin-bar .rmd-header.is-stuck{top:0}}

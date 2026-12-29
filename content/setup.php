@@ -46,6 +46,7 @@ foreach ( json_decode( file_get_contents( "$dir/pages.json" ), true ) as $p ) {
 		'meta_input'     => array(
 			'rank_math_title'       => $p['seo_title'],
 			'rank_math_description' => $p['seo_description'],
+			'rank_math_facebook_image' => ( defined( 'RMD_MEDIA_BASE' ) ? RMD_MEDIA_BASE : home_url( '/wp-content/uploads/' ) ) . '2025/09/IMG_5756.jpg',
 		),
 	) ), true );
 	if ( is_wp_error( $id ) ) {
@@ -64,6 +65,16 @@ update_option( 'blogdescription', 'Premium Land Grading Services for Over 40 Yea
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $ids['home'] );
 update_option( 'timezone_string', 'America/Chicago' );
+
+/* Rank Math writes nothing to the pages until its account step is done or skipped. */
+if ( defined( 'RANK_MATH_VERSION' ) ) {
+	update_option( 'rank_math_registration_skip', true );
+	// Keep the thank-you page out of search results, and share the home page with the old site's picture.
+	update_post_meta( $ids['thank-you'], 'rank_math_robots', array( 'noindex' ) );
+	$titles                     = (array) get_option( 'rank-math-options-titles', array() );
+	$titles['open_graph_image'] = ( defined( 'RMD_MEDIA_BASE' ) ? RMD_MEDIA_BASE : home_url( '/wp-content/uploads/' ) ) . '2025/09/IMG_5756.jpg';
+	update_option( 'rank-math-options-titles', $titles );
+}
 global $wp_rewrite;
 $wp_rewrite->set_permalink_structure( '/%postname%/' );
 $wp_rewrite->flush_rules();
