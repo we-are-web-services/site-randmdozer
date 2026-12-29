@@ -3,7 +3,7 @@
 - Client / domain: R&M Dozer Service, LLC (Colton Rains, Goliad TX) / randmdozer.com
 - Started from template commit: waws-wp-site-template `8e71125` (copied 2026-12-29; the repo was created empty)
 - Prototype link (works only while the repo is public): https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/blueprint.json
-  Repo made public by David 2026-12-29 to view it; back to private afterward. After the pull request merges, run `python3 scripts/make-blueprint.py main`.
+  David chose 2026-12-29 to leave the repo public for now (an exception to the private-by-default rule). After the pull request merges, run `python3 scripts/make-blueprint.py main`.
 - Records about the client, proposal and prices: `waws-hub/docs/rm-dozer-service.md` (not repeated here)
 
 ## What is being built (proposal of 2026-12-24)
