@@ -50,3 +50,13 @@ add_filter( 'wp_robots', function ( $robots ) {
 	}
 	return $robots;
 } );
+
+/* Colton's Google Analytics (confirmed his, 2026-12-29). Only on the real domain, so previews and test copies are not counted. */
+add_action( 'wp_head', function () {
+	$host = (string) wp_parse_url( home_url(), PHP_URL_HOST );
+	if ( preg_replace( '/^www\./', '', $host ) !== 'randmdozer.com' || is_user_logged_in() ) {
+		return;
+	}
+	echo '<script async src="https://www.googletagmanager.com/gtag/js?id=G-HK8ZTM46H1"></script>' . "\n";
+	echo "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HK8ZTM46H1');</script>\n";
+} );

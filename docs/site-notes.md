@@ -57,7 +57,7 @@ Theme and pages redone to measurements taken from the live site at 1440 and 390 
 - **To decide (David, 2026-12-29):** possibly set up our own call tracking provider, to replace Blue Goat's WhatConverts.
 - Paused until Blue Goat sends more (domain transfer, WordPress access, exports).
 
-- Analytics `G-HK8ZTM46H1` and Ads tag `AW-17123287754` are **not** on the new site; add them once ownership is known.
+- Analytics `G-HK8ZTM46H1` (Colton's, David 2026-12-29) is in the theme and loads only on randmdozer.com. Ads tag `AW-17123287754` is not added until its owner is known.
 - Install the standard plugins (`waws-hub/docs/standard-plugins.md`), including Rank Math (the pages already carry its title and description fields) and Postmark for form email.
 - Test form email delivery on the server.
 - Videos `Video.mov` and `Video_1.mov`: check they play on an iPhone and in Firefox; convert to mp4 if not.
