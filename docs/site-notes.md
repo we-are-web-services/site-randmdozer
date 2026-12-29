@@ -3,7 +3,7 @@
 - Client / domain: R&M Dozer Service, LLC (Colton Rains, Goliad TX) / randmdozer.com
 - Started from template commit: waws-wp-site-template `8e71125` (copied 2026-12-29; the repo was created empty)
 - Prototype link (works only while the repo is public): https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/blueprint.json
-  Repo is private now. After the pull request merges, run `python3 scripts/make-blueprint.py main`.
+  Repo made public by David 2026-12-29 to view it; back to private afterward. After the pull request merges, run `python3 scripts/make-blueprint.py main`.
 - Records about the client, proposal and prices: `waws-hub/docs/rm-dozer-service.md` (not repeated here)
 
 ## What is being built (proposal of 2026-12-24)
@@ -56,4 +56,5 @@ It is not a backup: no database, plugin settings, Yoast settings export, or form
 
 - No dashboard login for the current site yet.
 - Tested on a local WordPress 7.2 (SQLite), desktop and phone: all pages load, blocks open in the editor without errors, menu, gallery lightbox and form work.
-- **Not tested:** the Playground link itself, real email delivery, videos playing, the map (blocked here), the server's PHP and database.
+- Playground link loads the home page with its images (checked 2026-12-29 about 8:50 AM Central, repo public).
+- **Not tested:** real email delivery, videos playing, the map (blocked here), the server's PHP and database.
