@@ -2,10 +2,13 @@
 defined( 'ABSPATH' ) || exit;
 
 add_action( 'wp_enqueue_scripts', function () {
-	wp_enqueue_style( 'rmd', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
+	$v = wp_get_theme()->get( 'Version' );
+	wp_enqueue_style( 'rmd-icons', get_theme_file_uri( 'assets/icons.css' ), array(), $v );
+	wp_enqueue_style( 'rmd', get_stylesheet_uri(), array(), $v );
+	wp_enqueue_script( 'rmd', get_theme_file_uri( 'theme.js' ), array(), $v, true );
 } );
 add_action( 'after_setup_theme', function () {
-	add_editor_style( 'style.css' );
+	add_editor_style( array( 'assets/icons.css', 'style.css' ) );
 } );
 
 /*

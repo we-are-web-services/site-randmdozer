@@ -31,14 +31,22 @@ It is not a backup: no database, plugin settings, Yoast settings export, or form
 
 - `theme/rmd/`: block theme (header, footer, styles). No page builder.
 - `plugins/rmd-contact/`: the contact form. Saves each message under **Leads**, emails it, shows Thank You. Set the recipient under Settings, General.
-- `content/pages/*.html`: the ten pages as editor blocks. These are now the source; `content/build-pages.py` made them once and would overwrite hand edits.
+- `content/pages/*.html`: the ten pages as editor blocks, made by `content/build-pages.py` from `content/page-text.py`. Rerunning it overwrites hand edits.
 - `content/setup.php`: creates the pages and settings (Playground and server).
 - Media stays at the same `/wp-content/uploads/...` addresses; at launch copy `content/original/media/` into `uploads/`, then `wp media import --skip-copy` so it shows in the Media Library.
+
+## Design match (2026-12-29, David: match the old site)
+
+Theme and pages redone to measurements taken from the live site at 1440 and 390 pixels wide, then compared side by side over several passes. Tablet widths were not compared.
+- Sections the old page code holds but does not show (extra blocks on Land Grading, Brush Clearing, Fence Line Clearing) were removed.
+- Gallery shows the 107 photos the old page shows (`content/original/gallery-shown.json`). The other saved photos and the videos are not shown there, as on the old site.
+- Still different on purpose: reviewer photos are letter circles (no copies of people's pictures), no reCAPTCHA box on Contact, no "protected" badge or tracking numbers, the phone menu is WordPress's own.
+- The old Pond page overlaps its numbered boxes on phones; the new one does not copy that.
 
 ## Changed from the old site
 
 - Phone is 212-7252 everywhere, including the "Call For Free Estimate" buttons that linked to 208-7418.
-- Reviews: the nine reviews are typed into Home and Services (the Trustindex widget is Blue Goat's). They no longer update themselves.
+- Reviews: the nine reviews are typed into Home and Services as a sliding row (the Trustindex widget is Blue Goat's). They no longer update themselves.
 - Form: our own plugin instead of WPForms; a hidden trap field and a timing check instead of reCAPTCHA.
 - "Land Clearing" card on Home and Services still links to Land Grading, as on the old site. Ask the client.
 - The first gallery photo is a small, blurry logo (on the old site too). Ask before removing.
