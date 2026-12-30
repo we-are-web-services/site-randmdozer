@@ -1,0 +1,117 @@
+{
+ "$schema": "https://schemas.wp.org/trunk/theme.json",
+ "version": 3,
+ "settings": {
+  "appearanceTools": true,
+  "useRootPaddingAwareAlignments": false,
+  "layout": {
+   "contentSize": "1180px",
+   "wideSize": "1180px"
+  },
+  "color": {
+   "defaultPalette": false,
+   "palette": [
+    {
+     "slug": "yellow",
+     "name": "Yellow",
+     "color": "#FFCC00"
+    },
+    {
+     "slug": "ink",
+     "name": "Black",
+     "color": "#0B0B0B"
+    },
+    {
+     "slug": "text",
+     "name": "Text",
+     "color": "#1A1A1A"
+    },
+    {
+     "slug": "white",
+     "name": "White",
+     "color": "#FFFFFF"
+    },
+    {
+     "slug": "soft",
+     "name": "Light gray",
+     "color": "#F9F9F9"
+    }
+   ]
+  },
+  "typography": {
+   "fontFamilies": [
+    {
+     "slug": "barlow",
+     "name": "Barlow",
+     "fontFamily": "Barlow, sans-serif",
+     "fontFace": [
+      {
+       "fontFamily": "Barlow",
+       "fontWeight": "400",
+       "src": [
+        "file:./assets/fonts/barlow-400.woff2"
+       ]
+      },
+      {
+       "fontFamily": "Barlow",
+       "fontWeight": "500",
+       "src": [
+        "file:./assets/fonts/barlow-500.woff2"
+       ]
+      },
+      {
+       "fontFamily": "Barlow",
+       "fontWeight": "700",
+       "src": [
+        "file:./assets/fonts/barlow-700.woff2"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "styles": {
+  "color": {
+   "background": "#ffffff",
+   "text": "var(--wp--preset--color--text)"
+  },
+  "typography": {
+   "fontFamily": "var(--wp--preset--font-family--barlow)",
+   "fontSize": "16px",
+   "lineHeight": "1.5"
+  },
+  "spacing": {
+   "blockGap": "20px"
+  },
+  "elements": {
+   "link": {
+    "color": {
+     "text": "#FFCC00"
+    }
+   },
+   "heading": {
+    "typography": {
+     "fontWeight": "700",
+     "lineHeight": "1.2"
+    }
+   },
+   "button": {
+    "color": {
+     "background": "var(--wp--preset--color--yellow)",
+     "text": "var(--wp--preset--color--ink)"
+    }
+   }
+  }
+ },
+ "templateParts": [
+  {
+   "name": "header",
+   "area": "header"
+  },
+  {
+   "name": "footer",
+   "area": "footer"
+  }
+ ]
+}

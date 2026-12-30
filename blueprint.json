@@ -1,0 +1,400 @@
+{
+ "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+ "landingPage": "/",
+ "preferredVersions": {
+  "php": "8.3",
+  "wp": "latest"
+ },
+ "features": {
+  "networking": true
+ },
+ "steps": [
+  {
+   "step": "login",
+   "username": "admin",
+   "password": "password"
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "ninja-forms"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "wp-reviews-plugin-for-google"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "simple-history"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "duplicate-page"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "code-snippets"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "better-search-replace"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "seo-by-rank-math"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "wp-optimize"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "updraftplus"
+   },
+   "options": {
+    "activate": false
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "wps-hide-login"
+   },
+   "options": {
+    "activate": false
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "postmark-approved-wordpress-plugin"
+   },
+   "options": {
+    "activate": false
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "under-construction-page"
+   },
+   "options": {
+    "activate": false
+   }
+  },
+  {
+   "step": "runPHP",
+   "code": "<?php require '/wordpress/wp-load.php'; require_once ABSPATH . 'wp-admin/includes/plugin.php'; require_once ABSPATH . 'wp-admin/includes/file.php'; delete_plugins( array( 'hello.php', 'akismet/akismet.php' ) );"
+  },
+  {
+   "step": "mkdir",
+   "path": "/wordpress/wp-content/themes/rmd/assets/fonts"
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/wp-content/themes/rmd/assets/fonts/barlow-400.woff2",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/theme/rmd/assets/fonts/barlow-400.woff2"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/wp-content/themes/rmd/assets/fonts/barlow-500.woff2",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/theme/rmd/assets/fonts/barlow-500.woff2"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/wp-content/themes/rmd/assets/fonts/barlow-700.woff2",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/theme/rmd/assets/fonts/barlow-700.woff2"
+   }
+  },
+  {
+   "step": "mkdir",
+   "path": "/wordpress/wp-content/themes/rmd/assets"
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/wp-content/themes/rmd/assets/icons.css",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/theme/rmd/assets/icons.css"
+   }
+  },
+  {
+   "step": "mkdir",
+   "path": "/wordpress/wp-content/themes/rmd/assets/img"
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/wp-content/themes/rmd/assets/img/dark-band-2.webp",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/theme/rmd/assets/img/dark-band-2.webp"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/wp-content/themes/rmd/assets/img/dark-band.webp",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/theme/rmd/assets/img/dark-band.webp"
+   }
+  },
+  {
+   "step": "mkdir",
+   "path": "/wordpress/wp-content/themes/rmd"
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/wp-content/themes/rmd/functions.php",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/theme/rmd/functions.php"
+   }
+  },
+  {
+   "step": "mkdir",
+   "path": "/wordpress/wp-content/themes/rmd/parts"
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/wp-content/themes/rmd/parts/footer.html",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/theme/rmd/parts/footer.html"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/wp-content/themes/rmd/parts/header.html",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/theme/rmd/parts/header.html"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/wp-content/themes/rmd/style.css",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/theme/rmd/style.css"
+   }
+  },
+  {
+   "step": "mkdir",
+   "path": "/wordpress/wp-content/themes/rmd/templates"
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/wp-content/themes/rmd/templates/index.html",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/theme/rmd/templates/index.html"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/wp-content/themes/rmd/templates/page.html",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/theme/rmd/templates/page.html"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/wp-content/themes/rmd/theme.js",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/theme/rmd/theme.js"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/wp-content/themes/rmd/theme.json",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/theme/rmd/theme.json"
+   }
+  },
+  {
+   "step": "mkdir",
+   "path": "/wordpress/rmd-content"
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rmd-content/pages.json",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/content/pages.json"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rmd-content/contact-form.json",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/content/contact-form.json"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rmd-content/setup.php",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/content/setup.php"
+   }
+  },
+  {
+   "step": "mkdir",
+   "path": "/wordpress/rmd-content/pages"
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rmd-content/pages/brush-clearing.html",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/content/pages/brush-clearing.html"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rmd-content/pages/contact.html",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/content/pages/contact.html"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rmd-content/pages/fence-line-clearing.html",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/content/pages/fence-line-clearing.html"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rmd-content/pages/gallery.html",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/content/pages/gallery.html"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rmd-content/pages/home.html",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/content/pages/home.html"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rmd-content/pages/land-clearing.html",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/content/pages/land-clearing.html"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rmd-content/pages/land-grading.html",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/content/pages/land-grading.html"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rmd-content/pages/pond-lakes.html",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/content/pages/pond-lakes.html"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rmd-content/pages/services.html",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/content/pages/services.html"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rmd-content/pages/thank-you.html",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/content/pages/thank-you.html"
+   }
+  },
+  {
+   "step": "defineWpConfigConsts",
+   "consts": {
+    "RMD_MEDIA_BASE": "https://raw.githubusercontent.com/we-are-web-services/site-randmdozer/claude/site-setup/content/original/media/"
+   }
+  },
+  {
+   "step": "runPHP",
+   "code": "<?php require '/wordpress/wp-load.php'; require '/wordpress/rmd-content/setup.php';"
+  }
+ ]
+}
